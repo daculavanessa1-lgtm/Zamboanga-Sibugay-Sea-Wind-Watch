@@ -702,4 +702,85 @@
             legend: {
               position: 'top',
               align: 'end',
+              labels: { boxWidth: 12, font: { size: 11 }, color: '#5c6b66' }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#5c6b66', font: { size: 11 } } },
+            y: { grid: { color: '#edf0ec' }, ticks: { color: '#5c6b66', font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    async function updateDashboard() {
+      const key = document.getElementById('municipalitySelect').value;
+      const station = STATIONS[key];
+      document.getElementById('cwLocation').textContent = station.name;
+
+      // Highlight active municipality bar in the bar chart
+      const keys = Object.keys(STATIONS);
+      waveBarChart.data.datasets[0].backgroundColor = keys.map(k => k === key ? '#16332b' : '#e6a82e');
+      waveBarChart.update();
+
+      try {
+        const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${station.lat}&longitude=${station.lon}&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m&hourly=wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,wind_speed_10m_max&wind_speed_unit=kn&timezone=Asia%2FManila`;
+        const marineUrl = `https://marine-api.open-meteo.com/v1/marine?latitude=${station.lat}&longitude=${station.lon}&current=wave_height&timezone=Asia%2FManila`;
+
+        const [wRes, mRes] = await Promise.all([fetch(weatherUrl), fetch(marineUrl)]);
+        const wData = await wRes.json();
+        const mData = await mRes.json();
+
+        const temp = Math.round(wData.current.temperature_2m);
+        const windKt = wData.current.wind_speed_10m.toFixed(1);
+        const windDir = degToCompass(wData.current.wind_direction_10m);
+        const cond = weatherCodeToText(wData.current.weather_code);
+        const hi = Math.round(wData.daily.temperature_2m_max[0]);
+        const lo = Math.round(wData.daily.temperature_2m_min[0]);
+        const waveM = (mData.current && mData.current.wave_height != null)
+          ? Number(mData.current.wave_height).toFixed(2)
+          : station.baseWave.toFixed(2);
+
+        document.getElementById('cwTemp').textContent = `${temp}°`;
+        document.getElementById('cwCondition').textContent = cond;
+        document.getElementById('cwRange').textContent = `High ${hi}° · Low ${lo}°`;
+        document.getElementById('cwWind').textContent = `${windKt} kt ${windDir}`;
+        document.getElementById('cwWave').textContent = `${waveM} m (${seaStateLabel(waveM)})`;
+        document.getElementById('cwAdvisory').textContent = advisoryText(Number(windKt), Number(waveM));
+
+        // Update 24h wind profile (every 3 hours)
+        const hourlyLabels = [];
+        const hourlyWinds = [];
+        for (let i = 0; i < 24; i += 3) {
+          const dt = new Date(wData.hourly.time[i]);
+          hourlyLabels.push(dt.toLocaleTimeString('en-US', { hour: 'numeric', hour12: true }));
+          hourlyWinds.push(wData.hourly.wind_speed_10m[i]);
+        }
+        windLineChart.data.labels = hourlyLabels;
+        windLineChart.data.datasets[0].data = hourlyWinds;
+        windLineChart.update();
+
+        // Update 7-day forecast
+        const dayLabels = wData.daily.time.map(d =>
+          new Date(d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+        );
+        sevenDayChart.data.labels = dayLabels;
+        sevenDayChart.data.datasets[0].data = wData.daily.temperature_2m_max;
+        sevenDayChart.data.datasets[1].data = wData.daily.wind_speed_10m_max;
+        sevenDayChart.update();
+
+      } catch (err) {
+        // Offline / fallback values if network is restricted
+        const fallbackWave = station.baseWave.toFixed(2);
+        document.getElementById('cwWave').textContent = `${fallbackWave} m (${seaStateLabel(fallbackWave)})`;
+        document.getElementById('forecastFootnote').textContent =
+          "Showing baseline coastal model data (connect to internet for live Open-Meteo sync).";
+      }
+    }
+
+    initCharts();
+    updateDashboard();
+  </script>
+</body>
+</html>
      
