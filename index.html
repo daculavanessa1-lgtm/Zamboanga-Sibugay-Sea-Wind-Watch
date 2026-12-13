@@ -1,789 +1,680 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zamboanga Sibugay Sea &amp; Wind Watch</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <style>
-    :root {
-      --sidebar-bg: #122620;
-      --sidebar-hover: #1b382f;
-      --sidebar-active: #23473c;
-      --accent-gold: #e6a82e;
-      --accent-teal: #1d6b57;
-      --main-bg: #f6f7f5;
-      --card-bg: #ffffff;
-      --border-color: #e4e7e2;
-      --text-primary: #16221e;
-      --text-secondary: #5c6b66;
-      --text-light: #e8efec;
-      --text-muted-light: #9bb0a8;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zamboanga-Sibugay Sea & Wind Watch</title>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-    }
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
 
-    body {
-      background-color: var(--main-bg);
-      color: var(--text-primary);
-      display: flex;
-      min-height: 100vh;
-    }
+body{
+ font-family:Arial,sans-serif;
+ background:#061d2c;
+ color:#e9f7fc;
+}
 
-    /* Sidebar */
-    .sidebar {
-      width: 260px;
-      background-color: var(--sidebar-bg);
-      color: var(--text-light);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 24px 18px;
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      z-index: 100;
-    }
+header{
+ background:linear-gradient(120deg,#075577,#087e9e);
+ padding:22px;
+ border-bottom:3px solid #13c2d1;
+}
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
+.header-content{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+}
 
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background-color: var(--accent-gold);
-      color: #122620;
-      font-weight: 800;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+.logo{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
 
-    .brand-text h1 {
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: #ffffff;
-    }
+.logo-icon{
+ width:48px;height:48px;
+ background:#10bfd0;
+ border-radius:12px;
+ display:grid;
+ place-items:center;
+ font-size:25px;
+}
 
-    .brand-text span {
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted-light);
-      display: block;
-      margin-top: 2px;
-    }
+.logo h1{font-size:19px}
+.logo p{font-size:10px;letter-spacing:2px;margin-top:5px;color:#b8e9f0}
 
-    .nav-section {
-      margin-top: 24px;
-    }
+.live{
+ background:#073d55;
+ border:1px solid #1bb6c7;
+ padding:9px 13px;
+ border-radius:20px;
+ font-size:11px;
+}
 
-    .nav-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted-light);
-      padding: 0 12px;
-      margin-bottom: 10px;
-    }
+nav{
+ background:#07364c;
+ display:flex;
+ gap:8px;
+ padding:12px 20px;
+ overflow-x:auto;
+}
 
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 14px;
-      border-radius: 8px;
-      color: var(--text-muted-light);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 500;
-      margin-bottom: 4px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
+nav a{
+ color:#c5e7ee;
+ text-decoration:none;
+ padding:11px 16px;
+ white-space:nowrap;
+ font-size:13px;
+ border-radius:7px;
+}
 
-    .nav-item:hover {
-      background-color: var(--sidebar-hover);
-      color: #ffffff;
-    }
+nav a:hover,nav a.active{
+ background:#0d8eae;
+ color:white;
+}
 
-    .nav-item.active {
-      background-color: var(--sidebar-active);
-      color: #ffffff;
-      font-weight: 600;
-    }
+.container{
+ max-width:1200px;
+ margin:auto;
+ padding:20px;
+}
 
-    .sidebar-card {
-      background-color: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 16px;
-    }
+.location-bar{
+ background:#0b3045;
+ padding:16px;
+ border:1px solid #15516a;
+ border-radius:10px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-bottom:17px;
+}
 
-    .sidebar-card .dot {
-      width: 8px;
-      height: 8px;
-      background-color: var(--accent-gold);
-      border-radius: 50%;
-      display: inline-block;
-      margin-bottom: 10px;
-    }
+.location-bar p{
+ font-size:12px;
+ color:#b4dce8;
+}
 
-    .sidebar-card h3 {
-      font-size: 13px;
-      font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
+select{
+ padding:11px;
+ background:#08283b;
+ color:white;
+ border:1px solid #1684a1;
+ border-radius:7px;
+ min-width:190px;
+}
 
-    .sidebar-card p {
-      font-size: 12px;
-      line-height: 1.5;
-      color: var(--text-muted-light);
-    }
+.section-title{
+ font-size:17px;
+ margin:22px 0 12px;
+ color:#5de1ed;
+}
 
-    .sidebar-footer {
-      font-size: 10px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #6b827a;
-      margin-top: 14px;
-      text-align: center;
-    }
+.panel{
+ background:#0b3045;
+ border:1px solid #17516b;
+ border-radius:10px;
+ overflow:hidden;
+}
 
-    /* Main Workspace */
-    .main-content {
-      margin-left: 260px;
-      flex: 1;
-      padding: 28px 32px;
-      max-width: 1440px;
-    }
+.panel-heading{
+ padding:14px;
+ background:#10445c;
+ border-bottom:1px solid #1a5b72;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
 
-    .section-eyebrow {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      margin-bottom: 4px;
-    }
+.panel-heading h3{font-size:14px}
+.panel-heading span{font-size:11px;color:#a7d5e1}
 
-    /* Top 2-Column Analytics Grid */
-    .analytics-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-      margin-bottom: 30px;
-    }
+.weather-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:2px;
+ background:#17465c;
+}
 
-    .card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 22px 24px;
-      box-shadow: 0 2px 8px rgba(18, 38, 32, 0.03);
-    }
+.metric{
+ background:#0a3045;
+ min-height:115px;
+ padding:15px;
+ position:relative;
+}
 
-    .card-header {
-      margin-bottom: 16px;
-    }
+.metric p{
+ font-size:11px;
+ color:#a5d3df;
+}
 
-    .card-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
+.metric strong{
+ display:block;
+ font-size:25px;
+ font-weight:400;
+ margin-top:15px;
+ color:#f1fbff;
+}
 
-    .card-subtitle {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin-top: 3px;
-    }
+.metric small{
+ font-size:10px;
+ color:#66d5e1;
+}
 
-    .chart-wrapper {
-      position: relative;
-      height: 230px;
-      width: 100%;
-    }
+.big-wind{
+ grid-column:span 2;
+ grid-row:span 2;
+ min-height:230px;
+}
 
-    .card-footnote {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-color);
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      line-height: 1.45;
-    }
+.gauge-area{
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ gap:10px;
+ margin-top:22px;
+ flex-wrap:wrap;
+}
 
-    /* Bottom Marine & Weather Section */
-    .forecast-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+.gauge{
+ width:110px;
+ height:110px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ background:conic-gradient(#19c5d5 0 35%,#174c62 35% 100%);
+ position:relative;
+}
 
-    .forecast-header h2 {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
+.gauge:before{
+ content:"";
+ position:absolute;
+ width:88px;height:88px;
+ background:#0b3045;
+ border-radius:50%;
+}
 
-    .location-control {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+.gauge-content{
+ position:relative;
+ text-align:center;
+}
 
-    .location-control label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
+.gauge-content strong{
+ display:block;
+ font-size:23px;
+}
 
-    select {
-      padding: 9px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-      background-color: #ffffff;
-      color: var(--text-primary);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      outline: none;
-    }
+.gauge-content small{
+ font-size:10px;
+ color:#a6d9e5;
+}
 
-    select:focus {
-      border-color: var(--accent-teal);
-    }
+.direction{
+ background:conic-gradient(#1cc6d5 0 25%,#174c62 25% 100%);
+}
 
-    .forecast-grid {
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 22px;
-    }
+.forecast-grid{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:2px;
+ background:#17465c;
+}
 
-    /* Dark Green Current Sea & Wind Card (Matches Boracay 27° Card) */
-    .current-weather-card {
-      background: linear-gradient(155deg, #16332b 0%, #0f241e 100%);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 6px 18px rgba(18, 38, 32, 0.14);
-    }
+.day{
+ background:#0b3045;
+ padding:17px 8px;
+ text-align:center;
+}
 
-    .cw-eyebrow {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted-light);
-      margin-bottom: 14px;
-    }
+.day p{
+ font-size:11px;
+ color:#a9d6e1;
+}
 
-    .cw-location {
-      font-size: 18px;
-      font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 14px;
-    }
+.day .icon{
+ font-size:25px;
+ margin:14px 0;
+}
 
-    .cw-main {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 20px;
-    }
+.day strong{
+ display:block;
+ font-size:16px;
+}
 
-    .cw-temp {
-      font-size: 52px;
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.02em;
-    }
+.day small{
+ display:block;
+ color:#7dc9d9;
+ font-size:10px;
+ margin-top:7px;
+}
 
-    .cw-meta {
-      border-left: 1px solid rgba(255, 255, 255, 0.18);
-      padding-left: 16px;
-    }
+.chart-box{
+ background:#0b3045;
+ border:1px solid #17516b;
+ border-radius:10px;
+ padding:18px;
+ margin-top:17px;
+}
 
-    .cw-condition {
-      font-size: 15px;
-      font-weight: 600;
-      color: #ffffff;
-    }
+.chart-box h3{font-size:14px}
+.chart-box p{font-size:11px;color:#a6d2df;margin-top:7px}
 
-    .cw-range {
-      font-size: 12.5px;
-      color: var(--text-muted-light);
-      margin-top: 4px;
-    }
+.chart{
+ width:100%;
+ height:210px;
+ margin-top:15px;
+}
 
-    .cw-metrics {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-    }
+.chart svg{width:100%;height:100%}
+.gridline{stroke:#22536a;stroke-width:1}
+.chart-label{fill:#a8d1dc;font-size:10px}
 
-    .cw-metric-box span {
-      display: block;
-      font-size: 11px;
-      color: var(--text-muted-light);
-    }
+.coverage{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:9px;
+ padding:15px;
+}
 
-    .cw-metric-box strong {
-      font-size: 15px;
-      color: var(--accent-gold);
-      font-weight: 700;
-    }
+.coverage div{
+ padding:12px;
+ background:#10455c;
+ border-radius:6px;
+ font-size:12px;
+ text-align:center;
+ color:#d5f5fa;
+}
 
-    .status-pill {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
-      background-color: rgba(230, 168, 46, 0.16);
-      color: #ffd37a;
-      width: fit-content;
-    }
+.advisory{
+ padding:16px;
+ background:#193b4a;
+ border-left:4px solid #f0b63c;
+ line-height:1.7;
+ font-size:12px;
+ color:#d4eaf0;
+}
 
-    /* Responsive */
-    @media (max-width: 1024px) {
-      .analytics-grid,
-      .forecast-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+footer{
+ background:#041724;
+ text-align:center;
+ padding:25px;
+ color:#a6d1dc;
+ font-size:11px;
+ line-height:1.8;
+ margin-top:25px;
+}
 
-    @media (max-width: 768px) {
-      body {
-        flex-direction: column;
-      }
-      .sidebar {
-        position: relative;
-        width: 100%;
-        padding: 16px 20px;
-      }
-      .sidebar-card,
-      .sidebar-footer {
-        display: none;
-      }
-      .nav-section {
-        display: flex;
-        gap: 8px;
-        margin-top: 14px;
-        overflow-x: auto;
-      }
-      .nav-label {
-        display: none;
-      }
-      .main-content {
-        margin-left: 0;
-        padding: 20px 16px;
-      }
-    }
-  </style>
+@media(max-width:650px){
+ .container{padding:12px}
+ header{padding:17px}
+ .logo h1{font-size:15px}
+ .logo p{font-size:9px}
+ .weather-grid{grid-template-columns:repeat(2,1fr)}
+ .big-wind{grid-column:span 2}
+ .forecast-grid{grid-template-columns:repeat(4,1fr)}
+ .coverage{grid-template-columns:repeat(2,1fr)}
+ .metric{min-height:105px}
+ .gauge{width:95px;height:95px}
+ .gauge:before{width:75px;height:75px}
+}
+</style>
 </head>
+
 <body>
 
-  <!-- Left Navigation Sidebar -->
-  <aside class="sidebar">
-    <div>
-      <div class="brand">
-        <div class="brand-badge">ZS</div>
-        <div class="brand-text">
-          <h1>Zamboanga Sibugay<br>Sea &amp; Wind Watch</h1>
-          <span>Coastal &amp; Marine Monitor</span>
-        </div>
-      </div>
+<header>
+ <div class="header-content">
+  <div class="logo">
+   <div class="logo-icon">🌊</div>
+   <div>
+    <h1>SEA & WIND WATCH</h1>
+    <p>ZAMBOANGA SIBUGAY | MARINE MONITOR</p>
+   </div>
+  </div>
+  <div class="live">● DEMO DASHBOARD</div>
+ </div>
+</header>
 
-      <div class="nav-section">
-        <div class="nav-label">Workspace</div>
-        <a class="nav-item active" href="#overview" onclick="setActiveNav(this)">
-          <span>&#9638;</span> Overview
-        </a>
-        <a class="nav-item" href="#wind-trends" onclick="setActiveNav(this)">
-          <span>&#8599;</span> Wind &amp; Wave Trends
-        </a>
-        <a class="nav-item" href="#marine-weather" onclick="setActiveNav(this)">
-          <span>&#9788;</span> Coastal Forecast
-        </a>
+<nav>
+ <a href="#dashboard" class="active">▦ Dashboard</a>
+ <a href="#wind">💨 Wind Monitoring</a>
+ <a href="#waves">🌊 Wave Monitoring</a>
+ <a href="#forecast">☀ Forecast</a>
+ <a href="#coverage">📍 Municipalities</a>
+</nav>
+
+<div class="container">
+
+<div class="location-bar">
+ <div>
+  <p>📍 SELECTED WEATHER STATION</p>
+  <h3 id="stationName" style="margin-top:7px">Ipil, Zamboanga Sibugay</h3>
+  <p style="margin-top:5px" id="dateTime">Loading date...</p>
+ </div>
+
+ <select id="municipality" onchange="updateDashboard()">
+  <option>Ipil</option>
+  <option>Alicia</option>
+  <option>Buug</option>
+  <option>Diplahan</option>
+  <option>Imelda</option>
+  <option>Kabasalan</option>
+  <option>Mabuhay</option>
+  <option>Malangas</option>
+  <option>Naga</option>
+  <option>Olutanga</option>
+  <option>Payao</option>
+  <option>Roseller Lim</option>
+  <option>Siay</option>
+  <option>Talusan</option>
+  <option>Titay</option>
+  <option>Tungawan</option>
+ </select>
+</div>
+
+<section id="dashboard">
+
+<h2 class="section-title">CURRENT WEATHER CONDITIONS</h2>
+
+<div class="panel">
+
+ <div class="panel-heading">
+  <h3>🌤️ Marine Weather Dashboard</h3>
+  <span>Sample station readings</span>
+ </div>
+
+ <div class="weather-grid">
+
+  <div class="metric">
+   <p>🌡️ Temperature</p>
+   <strong id="temperature">29°C</strong>
+   <small>Air temperature</small>
+  </div>
+
+  <div class="metric">
+   <p>💧 Humidity</p>
+   <strong id="humidity">75%</strong>
+   <small>Relative humidity</small>
+  </div>
+
+  <div class="metric">
+   <p>🌡️ Dew Point</p>
+   <strong id="dew">24°C</strong>
+   <small>Estimated value</small>
+  </div>
+
+  <div class="metric">
+   <p>🌀 Pressure</p>
+   <strong id="pressure">1012</strong>
+   <small>hPa</small>
+  </div>
+
+  <div class="metric big-wind">
+   <p>💨 WIND CONDITIONS</p>
+
+   <div class="gauge-area">
+    <div>
+     <div class="gauge">
+      <div class="gauge-content">
+       <strong id="windSpeed">5.4</strong>
+       <small>knots</small>
       </div>
+     </div>
+     <p style="text-align:center;margin-top:10px;font-size:11px">Wind Speed</p>
     </div>
 
     <div>
-      <div class="sidebar-card">
-        <span class="dot"></span>
-        <h3>Monitor Sibuguey Bay</h3>
-        <p>Track surface wind speeds, swell heights, and 7-day marine conditions before setting out across Zamboanga Sibugay waters.</p>
+     <div class="gauge direction">
+      <div class="gauge-content">
+       <strong id="windDirection">NE</strong>
+       <small>Direction</small>
       </div>
-      <div class="sidebar-footer">Marine &amp; Weather Advisory • Open-Meteo</div>
+     </div>
+     <p style="text-align:center;margin-top:10px;font-size:11px">Wind Direction</p>
     </div>
-  </aside>
+   </div>
+  </div>
 
-  <!-- Main Dashboard Content -->
-  <main class="main-content" id="overview">
+  <div class="metric">
+   <p>🌊 Wave Height</p>
+   <strong id="waveHeight">0.5 m</strong>
+   <small>Illustrative reading</small>
+  </div>
 
-    <!-- Top Row: 2 Analytical Charts -->
-    <section class="analytics-grid" id="wind-trends">
-      <!-- Left Card: Line/Area Chart -->
-      <div class="card">
-        <div class="card-header">
-          <div class="section-eyebrow">Wind Velocity Profile</div>
-          <h2 class="card-title">Hourly coastal wind speed (24h)</h2>
-          <p class="card-subtitle">Sustained 10m wind speed in knots across selected coastal station</p>
-        </div>
-        <div class="chart-wrapper">
-          <canvas id="windLineChart"></canvas>
-        </div>
-        <div class="card-footnote" id="windFootnote">
-          Peak afternoon sea breezes typically build between 1:00 PM and 4:00 PM across Sibuguey Bay.
-        </div>
-      </div>
+  <div class="metric">
+   <p>☀️ Solar Radiation</p>
+   <strong id="solar">520</strong>
+   <small>W/m² (sample)</small>
+  </div>
 
-      <!-- Right Card: Amber Bar Chart -->
-      <div class="card">
-        <div class="card-header">
-          <div class="section-eyebrow">Wave &amp; Swell Activity</div>
-          <h2 class="card-title">Significant wave height by municipality</h2>
-          <p class="card-subtitle">Comparative surface wave height (meters) across key coastal towns</p>
-        </div>
-        <div class="chart-wrapper">
-          <canvas id="waveBarChart"></canvas>
-        </div>
-        <div class="card-footnote">
-          Open-water facing municipalities (Olutanga, Alicia, Tungawan) experience higher swells than sheltered inner bay ports.
-        </div>
-      </div>
-    </section>
+  <div class="metric">
+   <p>🌧️ Rainfall</p>
+   <strong id="rain">0.0</strong>
+   <small>mm (sample)</small>
+  </div>
 
-    <!-- Bottom Row: Destination Marine & Weather Forecast -->
-    <section id="marine-weather">
-      <div class="forecast-header">
-        <div>
-          <div class="section-eyebrow">Plan Ahead</div>
-          <h2>Coastal sea &amp; weather watch</h2>
-        </div>
+  <div class="metric">
+   <p>🌫️ Visibility</p>
+   <strong>10 km</strong>
+   <small>Sample reading</small>
+  </div>
 
-        <div class="location-control">
-          <label for="municipalitySelect">Municipality:</label>
-          <select id="municipalitySelect" onchange="updateDashboard()">
-            <option value="ipil">Ipil </option>
-            <option value="naga">Naga </option>
-            <option value="kabasalan">Kabasalan </option>
-            <option value="buug">Buug </option>
-            <option value="malangas">Malangas </option>
-            <option value="alicia">Alicia </option>
-            <option value="olutanga">Olutanga </option>
-            <option value="tungawan">Tungawan </option>
-            
-          </select>
-        </div>
-      </div>
+ </div>
+</div>
 
-      <div class="forecast-grid">
-        <!-- Dark Green Current Forecast Card -->
-        <div class="current-weather-card">
-          <div>
-            <div class="cw-eyebrow">Current Sea &amp; Sky</div>
-            <div class="cw-location" id="cwLocation">Ipil, Zamboanga Sibugay</div>
+</section>
 
-            <div class="cw-main">
-              <div class="cw-temp" id="cwTemp">29°</div>
-              <div class="cw-meta">
-                <div class="cw-condition" id="cwCondition">Partly Cloudy</div>
-                <div class="cw-range" id="cwRange">High 32° · Low 25°</div>
-              </div>
-            </div>
-          </div>
+<section id="wind">
 
-          <div>
-            <div class="cw-metrics">
-              <div class="cw-metric-box">
-                <span>Wind Speed</span>
-                <strong id="cwWind">11.4 kt ENE</strong>
-              </div>
-              <div class="cw-metric-box">
-                <span>Wave Height</span>
-                <strong id="cwWave">0.6 m (Calm)</strong>
-              </div>
-            </div>
-            <div class="status-pill" id="cwAdvisory">Small Craft Advisory: Safe for Fishing Boats</div>
-          </div>
-        </div>
+<h2 class="section-title">WIND MONITORING</h2>
 
-        <!-- 7-Day Forecast Line Chart Card -->
-        <div class="card">
-          <div class="card-header">
-            <div class="section-eyebrow">Next 7 Days</div>
-            <h2 class="card-title">Temperature &amp; peak wind gust outlook</h2>
-            <p class="card-subtitle">Daily maximum temperature (°C) and peak wind gusts (knots)</p>
-          </div>
-          <div class="chart-wrapper">
-            <canvas id="sevenDayChart"></canvas>
-          </div>
-          <div class="card-footnote" id="forecastFootnote">
-            Live meteorological and marine data synced via Open-Meteo for Zamboanga Sibugay.
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+<div class="chart-box">
+ <h3>Hourly Coastal Wind Speed (24 Hours)</h3>
+ <p>Wind velocity profile in knots</p>
 
-  <script>
-    const STATIONS = {
-      ipil:      { name: "Ipil, Zamboanga Sibugay",      lat: 7.7844, lon: 122.5861, baseWave: 0.55 },
-      naga:      { name: "Naga, Zamboanga Sibugay",      lat: 7.7689, lon: 122.6950, baseWave: 0.60 },
-      kabasalan: { name: "Kabasalan, Zamboanga Sibugay", lat: 7.7981, lon: 122.7636, baseWave: 0.50 },
-      buug:      { name: "Buug, Zamboanga Sibugay",      lat: 7.7267, lon: 123.0631, baseWave: 0.70 },
-      malangas:  { name: "Malangas, Zamboanga Sibugay",  lat: 7.6328, lon: 123.0389, baseWave: 0.85 },
-      alicia:    { name: "Alicia, Zamboanga Sibugay",    lat: 7.5150, lon: 122.9317, baseWave: 1.05 },
-      olutanga:  { name: "Olutanga, Zamboanga Sibugay",  lat: 7.3119, lon: 122.8475, baseWave: 1.25 },
-      tungawan:  { name: "Tungawan, Zamboanga Sibugay",  lat: 7.5083, lon: 122.3711, baseWave: 0.95 },
-      
-  
-     };
+ <div class="chart">
+ <svg viewBox="0 0 600 200" preserveAspectRatio="none">
+  <g>
+   <line class="gridline" x1="40" y1="20" x2="590" y2="20"/>
+   <line class="gridline" x1="40" y1="60" x2="590" y2="60"/>
+   <line class="gridline" x1="40" y1="100" x2="590" y2="100"/>
+   <line class="gridline" x1="40" y1="140" x2="590" y2="140"/>
+   <line class="gridline" x1="40" y1="180" x2="590" y2="180"/>
+  </g>
 
-    let windLineChart, waveBarChart, sevenDayChart;
+  <path d="M40 100 Q90 140 150 120 T260 65 T370 45 T480 110 T590 100 L590 180 L40 180Z"
+  fill="#11bfd0" opacity=".16"/>
 
-    function setActiveNav(el) {
-      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-      el.classList.add('active');
-    }
+  <path d="M40 100 Q90 140 150 120 T260 65 T370 45 T480 110 T590 100"
+  fill="none" stroke="#18c5d4" stroke-width="3"/>
 
-    function degToCompass(num) {
-      const val = Math.floor((num / 22.5) + 0.5);
-      const arr = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
-      return arr[(val % 16)];
-    }
+  <g class="chart-label">
+   <text x="40" y="197">12 AM</text>
+   <text x="175" y="197">6 AM</text>
+   <text x="310" y="197">12 PM</text>
+   <text x="445" y="197">6 PM</text>
+  </g>
+ </svg>
+ </div>
+</div>
 
-    function weatherCodeToText(code) {
-      if (code === 0) return "Clear Sky";
-      if (code <= 3) return "Partly Cloudy";
-      if (code <= 48) return "Coastal Haze";
-      if (code <= 67) return "Light Rain Showers";
-      if (code <= 82) return "Passing Squalls";
-      return "Thunderstorm Watch";
-    }
+</section>
 
-    function seaStateLabel(waveM) {
-      if (waveM < 0.5) return "Smooth";
-      if (waveM < 1.25) return "Slight";
-      if (waveM < 2.5) return "Moderate";
-      return "Rough";
-    }
+<section id="waves">
 
-    function advisoryText(windKt, waveM) {
-      if (windKt >= 22 || waveM >= 2.0) return "Gale Warning: Small Vessels Remain in Port";
-      if (windKt >= 15 || waveM >= 1.25) return "Caution: Moderate Chop for Small Bancas";
-      return "Calm Seas: Favorable for Coastal Navigation";
-    }
+<h2 class="section-title">WAVE MONITORING</h2>
 
-    function initCharts() {
-      // 1. Hourly Wind Line/Area Chart (Teal/Forest Green matching LakbayPH top-left)
-      const ctxWind = document.getElementById('windLineChart').getContext('2d');
-      const gradient = ctxWind.createLinearGradient(0, 0, 0, 230);
-      gradient.addColorStop(0, 'rgba(29, 107, 87, 0.25)');
-      gradient.addColorStop(1, 'rgba(29, 107, 87, 0.0)');
+<div class="chart-box">
+ <h3>Significant Wave Height</h3>
+ <p>Illustrative wave height by municipality (meters)</p>
 
-      windLineChart = new Chart(ctxWind, {
-        type: 'line',
-        data: {
-          labels: ['12 AM', '3 AM', '6 AM', '9 AM', '12 PM', '3 PM', '6 PM', '9 PM'],
-          datasets: [{
-            label: 'Wind Speed (knots)',
-            data: [7, 6, 8, 11, 14, 15, 11, 8],
-            borderColor: '#1d6b57',
-            backgroundColor: gradient,
-            borderWidth: 2.5,
-            fill: true,
-            tension: 0.35,
-            pointRadius: 3,
-            pointBackgroundColor: '#1d6b57'
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { grid: { display: false }, ticks: { color: '#5c6b66', font: { size: 11 } } },
-            y: {
-              beginAtZero: true,
-              grid: { color: '#edf0ec' },
-              ticks: { color: '#5c6b66', font: { size: 11 }, callback: v => v + ' kt' }
-            }
-          }
-        }
-      });
+ <div class="chart">
+  <svg id="waveChart" viewBox="0 0 600 200" preserveAspectRatio="none"></svg>
+ </div>
+</div>
 
-      // 2. Municipality Wave Bar Chart (Amber Gold matching LakbayPH top-right)
-      const ctxWave = document.getElementById('waveBarChart').getContext('2d');
-      waveBarChart = new Chart(ctxWave, {
-        type: 'bar',
-        data: {
-          labels: ['Ipil', 'Naga', 'Kabasalan', 'Buug', 'Malangas', 'Alicia', 'Olutanga', 'Tungawan',],
-          datasets: [{
-            label: 'Wave Height (m)',
-            data: [0.55, 0.60, 0.50, 0.70, 0.85, 1.05, 1.25, 0.95, 0.95],
-            backgroundColor: '#e6a82e',
-            hoverBackgroundColor: '#16332b',
-            borderRadius: 6,
-            barPercentage: 0.62
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { grid: { display: false }, ticks: { color: '#5c6b66', font: { size: 11 } } },
-            y: {
-              beginAtZero: true,
-              grid: { color: '#edf0ec' },
-              ticks: { color: '#5c6b66', font: { size: 11 }, callback: v => v + ' m' }
-            }
-          }
-        }
-      });
+</section>
 
-      // 3. 7-Day Forecast Dual Line Chart (Bottom Right)
-      const ctxSeven = document.getElementById('sevenDayChart').getContext('2d');
-      sevenDayChart = new Chart(ctxSeven, {
-        type: 'line',
-        data: {
-          labels: ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7'],
-          datasets: [
-            {
-              label: 'Max Temp (°C)',
-              data: [31, 32, 31, 30, 31, 32, 32],
-              borderColor: '#1d6b57',
-              backgroundColor: '#1d6b57',
-              borderWidth: 2.5,
-              tension: 0.35
-            },
-            {
-              label: 'Peak Wind (kt)',
-              data: [12, 14, 15, 13, 11, 12, 13],
-              borderColor: '#e6a82e',
-              backgroundColor: '#e6a82e',
-              borderWidth: 2.5,
-              borderDash: [5, 4],
-              tension: 0.35
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              position: 'top',
-              align: 'end',
-              labels: { boxWidth: 12, font: { size: 11 }, color: '#5c6b66' }
-            }
-          },
-          scales: {
-            x: { grid: { display: false }, ticks: { color: '#5c6b66', font: { size: 11 } } },
-            y: { grid: { color: '#edf0ec' }, ticks: { color: '#5c6b66', font: { size: 11 } } }
-          }
-        }
-      });
-    }
+<section id="forecast">
 
-    async function updateDashboard() {
-      const key = document.getElementById('municipalitySelect').value;
-      const station = STATIONS[key];
-      document.getElementById('cwLocation').textContent = station.name;
+<h2 class="section-title">7-DAY COASTAL FORECAST</h2>
 
-      // Highlight active municipality bar in the bar chart
-      const keys = Object.keys(STATIONS);
-      waveBarChart.data.datasets[0].backgroundColor = keys.map(k => k === key ? '#16332b' : '#e6a82e');
-      waveBarChart.update();
+<div class="panel">
+ <div class="panel-heading">
+  <h3>☀️ Weekly Weather Outlook</h3>
+  <span>Illustrative forecast</span>
+ </div>
 
-      try {
-        const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${station.lat}&longitude=${station.lon}&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m&hourly=wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,wind_speed_10m_max&wind_speed_unit=kn&timezone=Asia%2FManila`;
-        const marineUrl = `https://marine-api.open-meteo.com/v1/marine?latitude=${station.lat}&longitude=${station.lon}&current=wave_height&timezone=Asia%2FManila`;
+ <div class="forecast-grid">
+  <div class="day"><p>Today</p><div class="icon">☀️</div><strong>29°</strong><small>24°</small></div>
+  <div class="day"><p>Monday</p><div class="icon">⛅</div><strong>28°</strong><small>23°</small></div>
+  <div class="day"><p>Tuesday</p><div class="icon">🌤️</div><strong>30°</strong><small>24°</small></div>
+  <div class="day"><p>Wednesday</p><div class="icon">🌧️</div><strong>28°</strong><small>23°</small></div>
+  <div class="day"><p>Thursday</p><div class="icon">☀️</div><strong>29°</strong><small>24°</small></div>
+  <div class="day"><p>Friday</p><div class="icon">⛅</div><strong>30°</strong><small>24°</small></div>
+  <div class="day"><p>Saturday</p><div class="icon">🌦️</div><strong>28°</strong><small>23°</small></div>
+ </div>
+</div>
 
-        const [wRes, mRes] = await Promise.all([fetch(weatherUrl), fetch(marineUrl)]);
-        const wData = await wRes.json();
-        const mData = await mRes.json();
+</section>
 
-        const temp = Math.round(wData.current.temperature_2m);
-        const windKt = wData.current.wind_speed_10m.toFixed(1);
-        const windDir = degToCompass(wData.current.wind_direction_10m);
-        const cond = weatherCodeToText(wData.current.weather_code);
-        const hi = Math.round(wData.daily.temperature_2m_max[0]);
-        const lo = Math.round(wData.daily.temperature_2m_min[0]);
-        const waveM = (mData.current && mData.current.wave_height != null)
-          ? Number(mData.current.wave_height).toFixed(2)
-          : station.baseWave.toFixed(2);
+<section id="coverage">
 
-        document.getElementById('cwTemp').textContent = `${temp}°`;
-        document.getElementById('cwCondition').textContent = cond;
-        document.getElementById('cwRange').textContent = `High ${hi}° · Low ${lo}°`;
-        document.getElementById('cwWind').textContent = `${windKt} kt ${windDir}`;
-        document.getElementById('cwWave').textContent = `${waveM} m (${seaStateLabel(waveM)})`;
-        document.getElementById('cwAdvisory').textContent = advisoryText(Number(windKt), Number(waveM));
+<h2 class="section-title">MUNICIPALITY COVERAGE</h2>
 
-        // Update 24h wind profile (every 3 hours)
-        const hourlyLabels = [];
-        const hourlyWinds = [];
-        for (let i = 0; i < 24; i += 3) {
-          const dt = new Date(wData.hourly.time[i]);
-          hourlyLabels.push(dt.toLocaleTimeString('en-US', { hour: 'numeric', hour12: true }));
-          hourlyWinds.push(wData.hourly.wind_speed_10m[i]);
-        }
-        windLineChart.data.labels = hourlyLabels;
-        windLineChart.data.datasets[0].data = hourlyWinds;
-        windLineChart.update();
+<div class="panel">
+ <div class="panel-heading">
+  <h3>📍 Zamboanga Sibugay</h3>
+  <span>16 Municipalities</span>
+ </div>
 
-        // Update 7-day forecast
-        const dayLabels = wData.daily.time.map(d =>
-          new Date(d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
-        );
-        sevenDayChart.data.labels = dayLabels;
-        sevenDayChart.data.datasets[0].data = wData.daily.temperature_2m_max;
-        sevenDayChart.data.datasets[1].data = wData.daily.wind_speed_10m_max;
-        sevenDayChart.update();
+ <div class="coverage">
+  <div>Ipil</div>
+  <div>Alicia</div>
+  <div>Buug</div>
+  <div>Diplahan</div>
+  <div>Imelda</div>
+  <div>Kabasalan</div>
+  <div>Mabuhay</div>
+  <div>Malangas</div>
+  <div>Naga</div>
+  <div>Olutanga</div>
+  <div>Payao</div>
+  <div>Roseller Lim</div>
+  <div>Siay</div>
+  <div>Talusan</div>
+  <div>Titay</div>
+  <div>Tungawan</div>
+ </div>
+</div>
 
-      } catch (err) {
-        // Offline / fallback values if network is restricted
-        const fallbackWave = station.baseWave.toFixed(2);
-        document.getElementById('cwWave').textContent = `${fallbackWave} m (${seaStateLabel(fallbackWave)})`;
-        document.getElementById('forecastFootnote').textContent =
-          "Showing baseline coastal model data (connect to internet for live Open-Meteo sync).";
-      }
-    }
+</section>
 
-    initCharts();
-    updateDashboard();
-  </script>
+<h2 class="section-title">⚠️ MARINE SAFETY ADVISORY</h2>
+
+<div class="advisory">
+ <strong>Important Safety Reminder</strong><br>
+ Always check official PAGASA marine weather bulletins before fishing, boating, or traveling at sea. Follow local government advisories.
+</div>
+
+<div style="text-align:center;padding:20px;font-size:11px;color:#8bb9c8">
+ Demonstration dashboard – Sample readings, not live weather data.
+</div>
+
+</div>
+
+<footer>
+ <strong>ZAMBOANGA-SIBUGAY SEA & WIND WATCH</strong><br>
+ Coastal & Marine Monitoring Information System<br>
+ © 2026 | Zamboanga Sibugay, Philippines
+</footer>
+
+<script>
+
+const municipalities={
+"Ipil":[29,75,5.4,.5,"NE"],
+"Alicia":[28,78,4.2,.6,"E"],
+"Buug":[29,76,4.2,.5,"NE"],
+"Diplahan":[28,80,5.8,.7,"E"],
+"Imelda":[29,75,6.6,.8,"NE"],
+"Kabasalan":[29,74,7.4,1.0,"E"],
+"Mabuhay":[28,82,4.7,1.2,"NE"],
+"Malangas":[28,79,6.0,1.25,"E"],
+"Naga":[29,77,4.8,.6,"NE"],
+"Olutanga":[28,81,6.3,1.05,"E"],
+"Payao":[29,76,5.0,.75,"NE"],
+"Roseller Lim":[29,78,4.5,.65,"E"],
+"Siay":[28,80,5.2,.8,"NE"],
+"Talusan":[29,77,6.1,.95,"E"],
+"Titay":[29,75,4.1,.55,"NE"],
+"Tungawan":[28,79,5.7,.85,"E"]
+};
+
+function updateDashboard(){
+
+ let name=document.getElementById("municipality").value;
+ let d=municipalities[name];
+
+ document.getElementById("stationName").textContent=
+ name+", Zamboanga Sibugay";
+
+ document.getElementById("temperature").textContent=d[0]+"°C";
+ document.getElementById("humidity").textContent=d[1]+"%";
+ document.getElementById("dew").textContent=(d[0]-5)+"°C";
+ document.getElementById("pressure").textContent="1012";
+ document.getElementById("windSpeed").textContent=d[2];
+ document.getElementById("windDirection").textContent=d[4];
+ document.getElementById("waveHeight").textContent=d[3]+" m";
+ document.getElementById("solar").textContent="520";
+ document.getElementById("rain").textContent="0.0";
+
+ drawWaves();
+}
+
+function drawWaves(){
+
+ let selected=document.getElementById("municipality").value;
+ let svg=document.getElementById("waveChart");
+ let names=Object.keys(municipalities);
+ let html="";
+
+ for(let v=0;v<=1.4;v+=.2){
+  let y=180-v*110;
+  html+=`<line class="gridline" x1="30" y1="${y}" x2="595" y2="${y}"/>`;
+  html+=`<text class="chart-label" x="2" y="${y-3}">${v.toFixed(1)}</text>`;
+ }
+
+ names.forEach((name,i)=>{
+  let x=37+i*34;
+  let height=municipalities[name][3]*110;
+  let y=180-height;
+  let color=name===selected?"#18cbd9":"#e6ae35";
+
+  html+=`<rect x="${x}" y="${y}" width="23" height="${height}" rx="4" fill="${color}"/>`;
+ });
+
+ svg.innerHTML=html;
+}
+
+function updateClock(){
+ document.getElementById("dateTime").textContent=
+ new Date().toLocaleString("en-PH",{
+  dateStyle:"medium",
+  timeStyle:"short"
+ });
+}
+
+updateDashboard();
+updateClock();
+setInterval(updateClock,60000);
+
+</script>
+
 </body>
-</html>
-     
+  </html>
+  
